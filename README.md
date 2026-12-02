@@ -2,6 +2,10 @@
 
 **3D Corneal Topography Reconstruction & Vector Ray-Tracing Simulator for Keratoconus**
 
+> [!NOTE]
+> **Status & Provenance:** This repository contains **fragments of the owner's individual experimentation and ideation** from an early exploratory phase (`May–Jul 2026`). All simulation code (`main.py`) was written individually for learning, physics prototyping, and ideation — not as a finished or clinically validated tool.  
+> **Documentation Note:** This `README.md` was generated with an LLM based on the existing source code and saved simulation outputs. The project is currently **on the back burner**, with plans to revisit and revive it soon.
+
 Kerasonos models how irregular corneal geometry in **keratoconus** distorts incoming light across the human eye — propagating parallel ray bundles from air through the anterior cornea, stroma, posterior cornea, pupil aperture, and crystalline lens onto the retinal plane to quantify visual blur via the **Point Spread Function (PSF)** and **RMS spot radius (in µm)**.
 
 ---
@@ -79,5 +83,5 @@ kerasonos/
 
 ## Notes & Future Direction
 
-* **Current scope:** Single-script experimental physics prototype (`main.py` retains commented intermediate plot checkpoints for surface volume, pachymetry, and posterior exit rays).
-* **Next steps:** Extract CLI arguments for arbitrary patient index selection, add wavefront OPD / Strehl ratio metrics, and support batch comparison across healthy vs. keratoconic cohorts.
+* **Current scope & status:** Early individual experimentation and ideation (`main.py` preserves exploratory checkpoints and commented intermediate plot calls). Currently parked on the back burner, with plans to revive and expand it in the future.
+* **Planned revival ideas:** Extract CLI arguments for arbitrary patient index selection, add wavefront OPD / Strehl ratio metrics, and support batch comparison across healthy vs. keratoconic cohorts.
