@@ -35,3 +35,49 @@ Standard keratometry reduces the cornea to two orthogonal curvatures (`K1`, `K2`
    Propagates rays to the iris plane (`z = 3.6 mm`, `2.0 mm` pupil radius), then applies paraxial crystalline lens bending (`21.0 D` at `z = +7.0 mm`, `n_vitreous = 1.336`).
 6. **Retinal Projection & PSF Quantification (`project_to_retina`, `plot_retinal_psf`)**
    Projects rays onto the retinal plane (`z = 24.0 mm`), renders the 2D Point Spread Function scatter density, and calculates the **RMS blur radius** in microns (`µm`).
+
+---
+
+## Visual Walkthrough (Generated Simulation Outputs)
+
+| Corneal Elevation & Volume | Pachymetry (Thickness) Map |
+|---|---|
+| ![Corneal Volume](assets/04_anterior_posterior_volume.png) | ![Pachymetry Map](assets/05_pachymetry_thickness_map.png) |
+
+| 3D Anterior Refraction | Rays Exiting Posterior Cornea |
+|---|---|
+| ![Anterior Refraction](assets/09_anterior_refraction_refined.png) | ![Posterior Exit Rays](assets/10_posterior_exit_rays.png) |
+
+| Retinal PSF (`1.0 mm` Window) | Retinal PSF (`3.0 mm` Aperture Run) |
+|---|---|
+| ![Retinal PSF 1mm](assets/12_retinal_psf_1mm.png) | ![Retinal PSF 3mm](assets/13_retinal_psf_3mm.png) |
+
+---
+
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+By default, `main.py` loads `df.loc[199]` from `keratoconus_dataset.csv`, plots the corneal surface normals, anterior refraction vectors, and final retinal Point Spread Function (`plot_retinal_psf`), and prints convergence diagnostics and pupil ray survival counts.
+
+---
+
+## Repository Structure
+
+```text
+kerasonos/
+├── main.py                    # End-to-end corneal mesh + 3D vector ray-tracer + PSF plotter
+├── keratoconus_dataset.csv    # Clinical keratometry, pachymetry & Zernike HOA dataset
+├── requirements.txt           # numpy, pandas, matplotlib
+└── assets/                    # Rendered topography, ray-tracing & retinal PSF plots
+```
+
+---
+
+## Notes & Future Direction
+
+* **Current scope:** Single-script experimental physics prototype (`main.py` retains commented intermediate plot checkpoints for surface volume, pachymetry, and posterior exit rays).
+* **Next steps:** Extract CLI arguments for arbitrary patient index selection, add wavefront OPD / Strehl ratio metrics, and support batch comparison across healthy vs. keratoconic cohorts.
